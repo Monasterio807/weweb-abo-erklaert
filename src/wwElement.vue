@@ -132,7 +132,7 @@ export default {
         { titel: 'Ferien & Überstunden', text: 'Saldi im Blick, Übersicht als PDF zum Unterschreiben.' },
         { titel: 'Onboarding', text: 'Eintritte sauber abwickeln, mit Checkliste.' },
         { titel: 'Mitarbeitende', text: 'Alle Unterlagen deiner Mitarbeitenden an einem Ort.' },
-        { titel: 'Emily, die HR-Assistentin', text: 'Beantwortet deine HR-Fragen sofort und verständlich. Corina, unsere HR-Fachfrau, begleitet ihr Fachwissen.' },
+        { titel: 'Emily, die HR-Assistentin', text: 'Beantwortet deine HR-Fragen sofort und verständlich. Corina, unsere HR-Fachfrau, begleitet Emilys Fachwissen.' },
         { titel: 'Experten-Beratung', text: 'Unsere Profis prüfen deine Dokumente, jederzeit einzeln zubuchbar.' },
       ],
       vergleich: [
