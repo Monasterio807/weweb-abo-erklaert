@@ -23,9 +23,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { JSDOM } from 'jsdom';
 
 const LIVE = {
-  gemessen: '2026-12-14',
-  aboMonatRappen: 2900,
-  aboJahrRappen: 31900,
+  gemessen: '2026-12-31', // Abo 47/517: Entscheid Richard, live nach Go
+  aboMonatRappen: 4700,
+  aboJahrRappen: 51700,
   dokumentOhneAbo: 6,
   emily10OhneAbo: 9,
   dokumenteLimitBasis: 15,
@@ -78,16 +78,16 @@ test('Monatspreis im Tabellenkopf = aktiver Live-Preis basis/month', async () =>
   assert.equal(el.querySelector('th.abe-col--abo .abe-price').textContent.trim(), `CHF ${chf(LIVE.aboMonatRappen)}/Mt.`);
 });
 
-test('Jahrespreis = aktiver Live-Preis basis/year, und «11× statt 12×» / «1 Monat gratis» rechnen sich daraus', async () => {
+test('Jahrespreis = aktiver Live-Preis basis/year, Ersparnis und Monate rechnen sich daraus', async () => {
   const { el } = montiere();
   await nextTick();
   const fein = el.querySelector('.abe-fine').textContent;
-  const m = fein.match(/Jährlich zahlst du (\d+)× statt 12×: (\d+) Monat(?:e)? gratis \(CHF (\d+) im Jahr\)/);
+  const m = fein.match(/Im Jahresabo für CHF (\d+) sparst du CHF (\d+): 12 Monate nutzen, (\d+) bezahlen\./);
   assert.ok(m, `Satz zum Jahresabo nicht gefunden: ${fein}`);
-  const [, mal, gratis, jahr] = m.map(Number);
+  const [, jahr, gespart, mal] = m.map(Number);
   assert.equal(jahr, chf(LIVE.aboJahrRappen), 'Jahrespreis');
+  assert.equal(12 * chf(LIVE.aboMonatRappen) - jahr, gespart, 'Ersparnis');
   assert.equal(mal * chf(LIVE.aboMonatRappen), jahr, `${mal} × Monatspreis muss den Jahrespreis ergeben`);
-  assert.equal(12 - mal, gratis, 'Gratismonate = 12 minus bezahlte Monate');
 });
 
 test('Einzelpreise ohne Abo: jede Stelle nennt CHF 6 pro Dokument und CHF 9 pro 10 Emily-Fragen (Live)', async () => {
@@ -125,7 +125,7 @@ test('keine fremden CHF-Beträge und keine Aktions-Sätze (Preis-Wächter A-040)
   const { el } = montiere();
   await nextTick();
   const t = text(el);
-  const erlaubt = new Set([chf(LIVE.aboMonatRappen), chf(LIVE.aboJahrRappen), LIVE.dokumentOhneAbo, LIVE.emily10OhneAbo, 5 * LIVE.dokumentOhneAbo]);
+  const erlaubt = new Set([chf(LIVE.aboMonatRappen), chf(LIVE.aboJahrRappen), LIVE.dokumentOhneAbo, LIVE.emily10OhneAbo, 8 * LIVE.dokumentOhneAbo]);
   const betraege = [...t.matchAll(/CHF\s*(\d+(?:\.\d+)?)/g)].map((m) => Number(m[1]));
   assert.ok(betraege.length >= 8, 'Seite nennt ihre Preise');
   for (const b of betraege) assert.ok(erlaubt.has(b), `CHF ${b} ist kein Live-Preis`);

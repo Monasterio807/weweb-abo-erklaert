@@ -45,7 +45,7 @@
                 <tr>
                   <th class="abe-table__lead">Leistung</th>
                   <th>Ohne Abo</th>
-                  <th class="abe-col--abo">imploya<span class="abe-price hrk-num">CHF 29/Mt.</span></th>
+                  <th class="abe-col--abo">imploya<span class="abe-price hrk-num">CHF 47/Mt.</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -56,7 +56,7 @@
                 </tr>
               </tbody>
             </table>
-            <p class="abe-fine">Jährlich zahlst du 11× statt 12×: 1 Monat gratis (CHF 319 im Jahr). Beratung ist nicht im Abo inklusive, aber jederzeit einzeln zubuchbar.</p>
+            <p class="abe-fine">Im Jahresabo für CHF 517 sparst du CHF 47: 12 Monate nutzen, 11 bezahlen. Beratung ist nicht im Abo inklusive, aber jederzeit einzeln zubuchbar.</p>
           </div>
         </div>
       </section>
@@ -68,7 +68,7 @@
             <h2 class="abe-gt">Lohnt sich ein Abo für dich?</h2>
           </div>
           <div class="abe-grp__body">
-            <p class="abe-save__text">Ohne Abo zahlst du <strong>CHF 6 pro Dokument</strong> und <strong>CHF 9 pro 10 Emily-Fragen</strong>. Schon 5 Dokumente einzeln kosten CHF 30. Mit imploya sind 15 drin, dazu 30 Emily-Fragen pro Monat, für CHF 29 im Monat. Wer regelmässig HR-Aufgaben erledigt, fährt mit dem Abo günstiger und plant besser.</p>
+            <p class="abe-save__text">Ohne Abo zahlst du <strong>CHF 6 pro Dokument</strong> und <strong>CHF 9 pro 10 Emily-Fragen</strong>. Schon 8 Dokumente einzeln kosten CHF 48. Mit imploya sind 15 drin, dazu 30 Emily-Fragen pro Monat, für CHF 47 im Monat. Wer regelmässig HR-Aufgaben erledigt, fährt mit dem Abo günstiger und plant besser.</p>
           </div>
         </div>
       </section>
